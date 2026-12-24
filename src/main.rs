@@ -19,6 +19,8 @@ use ureq::{Agent, AgentBuilder};
 
 #[cfg(windows)]
 mod winui;
+#[cfg(target_os = "macos")]
+mod macui;
 
 // 逐跳头：由每一段连接自己管理，不能跨代理透传（透传 transfer-encoding/connection 会破坏流式转发）
 const HOP_BY_HOP: [&str; 8] = [
@@ -389,9 +391,21 @@ fn main() {
         winui::ui_main();
     }
 
-    #[cfg(not(windows))]
+    #[cfg(target_os = "macos")]
     {
-        // macOS / Linux：无界面，前台运行（Ctrl-C 退出）
+        // 代理引擎跑在后台线程，主线程跑事件循环（托盘）
+        let engine = std::thread::Builder::new()
+            .name("proxy-engine".into())
+            .spawn(move || proxy_engine(port, log_file, session_file));
+        if engine.is_err() {
+            std::process::exit(1);
+        }
+        macui::ui_main();
+    }
+
+    #[cfg(not(any(windows, target_os = "macos")))]
+    {
+        // 其他平台：无界面，前台运行（Ctrl-C 退出）
         proxy_engine(port, log_file, session_file);
     }
 }

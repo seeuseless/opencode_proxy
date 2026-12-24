@@ -66,9 +66,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - runner: macos-13        # Intel
+          - runner: macos-26-intel   # Intel x64
             name: intel
-          - runner: macos-14        # Apple Silicon (arm64)
+          - runner: macos-26         # Apple Silicon (arm64)
             name: arm64
     runs-on: ${{ matrix.runner }}
     steps:

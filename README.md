@@ -15,12 +15,12 @@
 
 ### macOS（Intel / Apple Silicon）
 
-命令行运行（无界面），Ctrl-C 退出：
+双击 `rust_model_proxy`：托盘图标常驻（菜单栏），无命令行窗口。
 
-```bash
-./rust_model_proxy            # 默认端口 9377
-./rust_model_proxy 9380       # 指定端口
-```
+- 托盘菜单：复制 URL、开机自启动（LaunchAgent）、退出
+- 客户端 API 地址填 `http://127.0.0.1:9377/openai/v1`（协议选 OpenAI 兼容）
+- 首次运行如被 Gatekeeper 拦截：`右键 → 打开`，或执行 `xattr -d com.apple.quarantine rust_model_proxy`
+- 修改端口：`./rust_model_proxy 9380`（自启动场景在 LaunchAgent plist 里加参数）
 
 ## 构建
 

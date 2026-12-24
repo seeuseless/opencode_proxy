@@ -24,6 +24,11 @@ windows-sys = { version = "0.52", features = [
     "Win32_System_Memory",
 ] }
 
+# 托盘 + 事件循环（macOS）
+[target.'cfg(target_os = "macos")'.dependencies]
+tray-icon = "0.29"
+winit = "0.30"
+
 [profile.release]
 opt-level = "z"
 lto = true
