@@ -35,7 +35,7 @@ const HOP_BY_HOP: [&str; 8] = [
 ];
 
 // 自报身份的 UA：稳定的带版本自定义客户端名（不冒充通用 SDK / 浏览器，避免撞名被拦）
-const USER_AGENT: &str = "rust-model-proxy/0.0.1";
+const USER_AGENT: &str = "rust-model-proxy/0.0.2";
 
 pub static PORT: AtomicU16 = AtomicU16::new(9377);
 
