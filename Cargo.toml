@@ -1,0 +1,32 @@
+[package]
+name = "rust_model_proxy"
+version = "0.0.1"
+edition = "2024"
+
+[dependencies]
+# 极简 HTTP 服务端（阻塞式，无 tokio）
+tiny_http = "0.12"
+# HTTP 客户端（rustls TLS；关掉 gzip 等默认特性，保证响应体原样透传不做自动解压）
+ureq = { version = "=2.9.7", default-features = false, features = ["tls"] }
+# 会话 ID 用 UUID v4
+uuid = { version = "1", features = ["v4"] }
+
+# Win32 API：托盘 + 设置界面（仅 Windows）
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Registry",
+    "Win32_System_LibraryLoader",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,9 @@
+# 运行时生成
+proxy.log
+.session-id
+# Rust 构建产物
+/target/
+# 本地构建/安装包输出
+dist/
+# 项目数据
+.workbuddy/
