@@ -73,20 +73,23 @@ pub fn ui_main() {
     let mut tray: Option<TrayIcon> = None;
     let url = proxy_url();
 
+    #[allow(deprecated)] // winit 0.30 仍保留 run()；升级 run_app 需 ApplicationHandler，功能等价
     event_loop
         .run(move |event, elwt| {
             // 首次事件：创建托盘图标（macOS 要求主线程且事件循环已启动）
             if let winit::event::Event::Resumed = event {
-                let icon_data = include_bytes!("assets/icon32.rgba");
-                let icon = Icon::from_rgba(icon_data.to_vec(), 32, 32).expect("icon");
-                tray = Some(
-                    TrayIconBuilder::new()
-                        .with_menu(Box::new(menu.clone()))
-                        .with_tooltip("rust_model_proxy")
-                        .with_icon(icon)
-                        .build()
-                        .expect("tray"),
-                );
+                if tray.is_none() {
+                    let icon_data = include_bytes!("assets/icon32.rgba");
+                    let icon = Icon::from_rgba(icon_data.to_vec(), 32, 32).expect("icon");
+                    tray = Some(
+                        TrayIconBuilder::new()
+                            .with_menu(Box::new(menu.clone()))
+                            .with_tooltip("rust_model_proxy")
+                            .with_icon(icon)
+                            .build()
+                            .expect("tray"),
+                    );
+                }
             }
             if let winit::event::Event::AboutToWait = event {
                 while let Ok(ev) = MenuEvent::receiver().try_recv() {
